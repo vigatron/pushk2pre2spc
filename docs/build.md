@@ -30,3 +30,18 @@ sudo cmake --install .
 ```bash
 pushk2pre2spc
 ```
+
+## Tests
+
+After building into `build/`, run the test suite from the repository root:
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+Alternatively, run it through CTest from the build directory:
+
+```bash
+cd build
+ctest --output-on-failure
+```

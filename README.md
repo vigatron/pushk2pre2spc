@@ -5,6 +5,7 @@
 [![CMake](https://img.shields.io/badge/CMake-3.16+-green.svg)](https://cmake.org/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Author](https://img.shields.io/badge/Author-Vigatron-blue.svg)](https://github.com/vigatron)
+[![Date](https://img.shields.io/badge/Date-2026--12--11-lightgrey.svg)]()
 
 **Early-stage diagnostic tool** for the PUSHK Archiver project — a representation-first compression pipeline with the custom `spc` filter.
 
@@ -16,32 +17,13 @@ This utility implements only the representation-analysis stage (`pre`) of the pi
 pushk → pre → spc
 ```
 
-## What it does
-
-- Reads a block of any binary file (`-srcfile`, optional `-offset` and `-size`); source files up to 1 GiB are supported
-- Detects which of the 256 possible byte values are present in the block
-- Optionally writes a stat file with the per-symbol spectrum (`uint32_t spectrum[256]`, `spectrum[sym]++` over the loaded block)
-- Prints the presence map and related results in several formats (see [Output formats](#output-formats))
-
-## Building
-
-➡️ [Build Instructions](docs/build.md) (CMake 3.16+, C++17 compiler; submodules are fetched with `git clone --recursive …` or `git submodule update --init --recursive`)
-
-### Tests
-
-After building into `build/`, run the test suite from the repository root:
-
-```bash
-python3 -m unittest discover -s tests
-```
-
 ## Usage
 
 ```bash
 pushk2pre2spc -srcfile <filename> [-offset N] [-size N] [-statfile <filename_stat>] [-show-* ...]
 ```
 
-Parsed with the `vhlibargs` library (see [Dependencies](#dependencies)).
+Parsed with the `vhlibargs` library (see [External Dependencies](#external-dependencies)).
 
 | Parameter | Description | Default |
 | --- | --- | --- |
@@ -71,18 +53,25 @@ pushk2pre2spc -srcfile examples/trix1.scr -offset 6144
 56
 ```
 
-### Output formats
+## What it does
+
+- Reads a block of any binary file (`-srcfile`, optional `-offset` and `-size`); source files up to 1 GiB are supported
+- Detects which of the 256 possible byte values are present in the block
+- Optionally writes a stat file with the per-symbol spectrum (`uint32_t spectrum[256]`, `spectrum[sym]++` over the loaded block)
+- Prints the presence map and related results in several formats (see [Output formats](#output-formats))
+
+## Output formats
 
 - **Text map** (`-show-txt-map`): 16 lines × 16 characters; `#` = value present, `.` = absent; rows and columns follow symbol values `0..255` in order.
 - **Binary (HEX) map** (`-show-bin-map`): 64 hex characters (32 bytes packed bits); symbol `n` maps to byte `n/8`, bit `7-(n%8)` (MSB first).
 - **Size** (`-show-size`): distinct symbol count as a single decimal number.
 - **JSON** (`-show-json-out`): `{ "fingerprint": [0, 1, …] }` — 256 integers (`0`/`1`) indexed by symbol value.
 
-### Stat file
+## Stat file
 
 A raw 1 KB binary dump of `uint32_t spectrum[256]` in native byte order, without a header: `spectrum[b]` is the number of occurrences of byte value `b` in the loaded block (i.e. `-offset`/`-size` apply). Written only when `-statfile` is given.
 
-### Limits and exit codes
+## Limits and exit codes
 
 - The source file must be a regular file of at most 1 GiB (1073741824 bytes); larger files are rejected even if `-size` selects a smaller block.
 - `-offset` must lie inside the file (`offset < file size`) and `-offset + -size` must not exceed the file size; out-of-range requests are errors, they are not clamped. An empty file therefore always fails (`offset 0` is already out of bounds).
@@ -100,7 +89,11 @@ A raw 1 KB binary dump of `uint32_t spectrum[256]` in native byte order, without
 
 Note: `runproc` reports codes `2`–`7` by exit status only, without printing its own diagnostic message; code `1` errors are printed (to stderr or stdout) by the parser/`main`.
 
-## Dependencies
+## Building
+
+➡️ [Build Instructions](docs/build.md) (CMake 3.16+, C++17 compiler; submodules are fetched with `git clone --recursive …` or `git submodule update --init --recursive`; the test suite is described there as well)
+
+## External Dependencies
 
 Submodules are located in `src/extmods/`:
 
@@ -113,4 +106,6 @@ Submodules are located in `src/extmods/`:
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Copyright 2026 V01G04A81 (Vigatron)
+MIT — see [LICENSE](LICENSE).
+
+Copyright 2026 V01G04A81
