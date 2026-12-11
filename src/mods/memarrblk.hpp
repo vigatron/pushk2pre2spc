@@ -4,6 +4,7 @@
 #include <vector>
 #include <cstdint>
 #include <fstream>
+#include <new>
 #include <string>
 
 class MemArrBlk {
@@ -17,7 +18,7 @@ public:
     /// @param filename Path to the file
     /// @param offset Offset in bytes from the start of the file (default 0)
     /// @param length Number of bytes to read (default 0 = read to end of file)
-    /// @return true if loading succeeded, false if an error occurred
+    /// @return true if loading succeeded, false if an error occurred (including allocation failure)
     bool load(const std::string& filename, std::size_t offset = 0, std::size_t length = 0) {
         data_.clear();
 
@@ -46,7 +47,16 @@ public:
 
         // Moving pointer and reading data
         file.seekg(static_cast<std::streamoff>(offset), std::ios::beg);
-        data_.resize(length);
+        try
+        {
+            data_.reserve(length);
+            data_.resize(length);
+        }
+        catch (const std::bad_alloc&)
+        {
+            data_.clear();
+            return false; // out of memory for the requested block
+        }
 
         if (!file.read(reinterpret_cast<char*>(data_.data()), static_cast<std::streamsize>(length))) {
             data_.clear();

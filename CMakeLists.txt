@@ -2,6 +2,12 @@ cmake_minimum_required(VERSION 3.16)
 
 project(pushk2pre2spc VERSION 0.2.0 LANGUAGES CXX)
 
+# App version header generated from version.h.in (single source: project() VERSION above)
+configure_file(
+    "${CMAKE_CURRENT_SOURCE_DIR}/version.h.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/generated/version_pushk2pre2spc.h"
+)
+
 include_directories(${CMAKE_SOURCE_DIR}/src
                     ${CMAKE_SOURCE_DIR}/src/mods
                     ${CMAKE_SOURCE_DIR}/src/misc)
@@ -44,9 +50,7 @@ add_subdirectory(src/extmods/vhlibargs)
 # Executable file
 add_executable(${PROJECT_NAME} ${source_list})
 target_link_libraries(${PROJECT_NAME} PRIVATE vhlib_platform vhlib_args)
-
-# App version for -v/--version and -h/--help output (single source: project())
-target_compile_definitions(${PROJECT_NAME} PRIVATE APP_VERSION="${PROJECT_VERSION}")
+target_include_directories(${PROJECT_NAME} PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
 
 
 # System-wide installation
