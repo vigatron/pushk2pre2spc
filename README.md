@@ -36,7 +36,7 @@ Currently, the tool implements only the **representation analysis stage** (`pre`
   - `.` = absent
 - Written in modern **C++17**
 - Header-only modules
-- Zero external dependencies
+- Header-only external submodule `vhlibargs` (see External Dependencies)
 - Extremely lightweight and fast
 - Supports source files up to **1 GB** (larger files are rejected with error)
 
@@ -73,7 +73,13 @@ Combined flags are allowed — e.g. ``"tn"`` → Text map + Binary map.
 
 ### External Dependencies
 
-This project does not use external libraries or dependencies.
+Submodules are located in `src/extmods/`:
+
+| Library | Version | Repository |
+| --- | --- | --- |
+| vhlibargs | 0.2.1 | https://github.com/vigatron/vhlibargs |
+
+> Header-only C++17 command-line arguments parser (CMake INTERFACE target `vhlib_args`). Clone recursively (`git clone --recursive …`) or run `git submodule update --init --recursive` to fetch it.
 
 ---
 

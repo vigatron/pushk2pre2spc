@@ -21,8 +21,21 @@ file(GLOB_RECURSE source_list
 	src/misc/*
 )
 
+# External submodules from src/extmods must never be compiled as
+# part of this executable (they are header-only INTERFACE libraries)
+list(FILTER source_list EXCLUDE REGEX ".*/extmods/.*")
+
+# External submodule: vhlibargs (header-only, INTERFACE target vhlib_args)
+if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/extmods/vhlibargs/CMakeLists.txt")
+    message(FATAL_ERROR
+        "Submodule src/extmods/vhlibargs is not initialized. "
+        "Run: git submodule update --init --recursive")
+endif()
+add_subdirectory(src/extmods/vhlibargs)
+
 # Executable file
 add_executable(${PROJECT_NAME} ${source_list})
+target_link_libraries(${PROJECT_NAME} PRIVATE vhlib_args)
 
 
 # System-wide installation
