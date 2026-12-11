@@ -37,6 +37,7 @@ Currently, the tool implements only the **representation analysis stage** (`pre`
 - Written in modern **C++17**
 - Header-only modules
 - Header-only external submodule `vhlibargs` (see External Dependencies)
+- External submodule `vhlibplatform` (STATIC library, `verr`/`vok`/`verrmsg` platform utilities)
 - Extremely lightweight and fast
 - Supports source files up to **1 GB** (larger files are rejected with error)
 
@@ -77,9 +78,10 @@ Submodules are located in `src/extmods/`:
 
 | Library | Version | Repository |
 | --- | --- | --- |
+| vhlibplatform | 0.5.0 | https://github.com/vigatron/vhlibplatform |
 | vhlibargs | 0.2.1 | https://github.com/vigatron/vhlibargs |
 
-> Header-only C++17 command-line arguments parser (CMake INTERFACE target `vhlib_args`). Clone recursively (`git clone --recursive …`) or run `git submodule update --init --recursive` to fetch it.
+> `vhlibplatform` — C++17 platform utilities (CMake STATIC target `vhlib_platform`: `verr`/`vok`/`verrmsg`, `VHBits`); `vhlibargs` — header-only C++17 command-line arguments parser (CMake INTERFACE target `vhlib_args`). Clone recursively (`git clone --recursive …`) or run `git submodule update --init --recursive` to fetch them.
 
 ---
 

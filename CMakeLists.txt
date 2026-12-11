@@ -25,6 +25,14 @@ file(GLOB_RECURSE source_list
 # part of this executable (they are header-only INTERFACE libraries)
 list(FILTER source_list EXCLUDE REGEX ".*/extmods/.*")
 
+# External submodule: vhlibplatform (STATIC target vhlib_platform)
+if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/extmods/vhlibplatform/CMakeLists.txt")
+    message(FATAL_ERROR
+        "Submodule src/extmods/vhlibplatform is not initialized. "
+        "Run: git submodule update --init --recursive")
+endif()
+add_subdirectory(src/extmods/vhlibplatform)
+
 # External submodule: vhlibargs (header-only, INTERFACE target vhlib_args)
 if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/extmods/vhlibargs/CMakeLists.txt")
     message(FATAL_ERROR
@@ -35,7 +43,7 @@ add_subdirectory(src/extmods/vhlibargs)
 
 # Executable file
 add_executable(${PROJECT_NAME} ${source_list})
-target_link_libraries(${PROJECT_NAME} PRIVATE vhlib_args)
+target_link_libraries(${PROJECT_NAME} PRIVATE vhlib_platform vhlib_args)
 
 
 # System-wide installation

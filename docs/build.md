@@ -8,7 +8,7 @@
 ## Building
 
 ```bash
-# Clone the repository (with submodules: src/extmods/vhlibargs)
+# Clone the repository (with submodules: src/extmods/vhlibplatform, src/extmods/vhlibargs)
 git clone --recursive https://github.com/vigatron/pushk2pre2spc.git
 cd pushk2pre2spc
 # If cloned without --recursive, initialize the submodule manually:
