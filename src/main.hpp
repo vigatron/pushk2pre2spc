@@ -5,7 +5,6 @@
 #include "allerrs.hpp"
 #include "misc/fileio.hpp"
 
-#include "mods/argspars.hpp"
-#include "mods/memarrblk.hpp"
-
-#include "showresults.hpp"
+#include "mods/argspars/argspars.hpp"
+#include "mods/fingerprint/fingerprint.hpp"
+#include "mods/memarrblk/memarrblk.hpp"

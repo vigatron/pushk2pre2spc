@@ -95,8 +95,10 @@ A raw 1 KB binary dump of `uint32_t spectrum[256]` in native byte order, without
 | `3` | `enErr_srcfile_bounds` — requested block is out of bounds (`offset`/`offset+size` outside the file) |
 | `4` | `enErr_file_too_big` — source file is larger than 1 GiB |
 | `5` | `enErr_statfile_failed` — stat file cannot be created or written |
+| `6` | `enErr_srcfile_io` — source file cannot be opened or read (e.g. access denied) |
+| `7` | `enErr_statfile_self` — `-statfile` resolves to the same file as `-srcfile`; refused to avoid overwriting the source |
 
-Note: `runproc` reports codes `2`–`5` by exit status only, without printing its own diagnostic message; code `1` errors are printed (to stderr or stdout) by the parser/`main`.
+Note: `runproc` reports codes `2`–`7` by exit status only, without printing its own diagnostic message; code `1` errors are printed (to stderr or stdout) by the parser/`main`.
 
 ## Dependencies
 

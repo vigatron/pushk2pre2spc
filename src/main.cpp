@@ -4,10 +4,12 @@
 
 #include <array>
 #include <cstdint>
+#include <cstdlib>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <string>
+#include <system_error>
 
 /// @brief Maximum allowed source file size (1 GB).
 static constexpr uint32_t MAX_FILE_SIZE = 1024 * 1024 * 1024; // 1 GB
@@ -62,21 +64,38 @@ int runproc(const ArgsParser::Params &p)
     }
 
     // Check source
-    if (!fileExists(p.srcfile))
+    switch (checkSrcfile(p.srcfile))
+    {
+    case SrcCheck::Ok:
+        break;
+    case SrcCheck::Missing:
         return enErr_srcfile_missed;
+    case SrcCheck::AccessError:
+        return enErr_srcfile_io;
+    }
+
+    // Refuse to overwrite the source file with the stat file
+    if (!p.statfile.empty() && isSameFile(p.srcfile, p.statfile))
+        return enErr_statfile_self;
 
     // Check size limits (max 1 GB)
-    if (p.size > MAX_FILE_SIZE)
-        return enErr_file_too_big;
-
     std::error_code ec;
     const std::uintmax_t fileSize = std::filesystem::file_size(p.srcfile, ec);
-    if (ec || fileSize > MAX_FILE_SIZE)
+    if (ec)
+        return enErr_srcfile_io;
+    if (fileSize > MAX_FILE_SIZE)
         return enErr_file_too_big;
 
     // Try to load the requested block
-    if (!mblk.load(p.srcfile, p.offset, p.size))
+    switch (mblk.load(p.srcfile, p.offset, p.size))
+    {
+    case MemArrBlk::LoadStatus::Ok:
+        break;
+    case MemArrBlk::LoadStatus::Bounds:
         return enErr_srcfile_bounds;
+    case MemArrBlk::LoadStatus::IoError:
+        return enErr_srcfile_io;
+    }
 
     // Prepare presence map fng[] and symbol spectrum[]
     for (std::size_t i = 0; i < mblk.size(); i++)
