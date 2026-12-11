@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(pushk2pre2spc VERSION 0.1.0 LANGUAGES CXX)
+project(pushk2pre2spc VERSION 0.1.1 LANGUAGES CXX)
 
 include_directories(${CMAKE_SOURCE_DIR}/src
                     ${CMAKE_SOURCE_DIR}/src/mods

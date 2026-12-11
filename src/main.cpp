@@ -92,7 +92,7 @@ int runproc(const std::string& mode, const std::string& fname, uint32_t offs,
 }
 
 /// @brief Application version string.
-static constexpr char APP_VERSION[] = "0.1.0";
+static constexpr char APP_VERSION[] = "0.1.1";
 
 /// @brief Program entry point.
 /// @param argc Number of command line arguments.

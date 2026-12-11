@@ -1,7 +1,7 @@
 # PUSHK Archiver: representation-first compression filter `spc` 
 
 [![Language](https://img.shields.io/badge/C%2B%2B-17-blue.svg)](https://isocpp.org/)
-[![Version](https://img.shields.io/badge/version-0.1.0-blue.svg)](README.md)
+[![Version](https://img.shields.io/badge/version-0.1.1-blue.svg)](README.md)
 [![CMake](https://img.shields.io/badge/CMake-3.16+-green.svg)](https://cmake.org/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Author](https://img.shields.io/badge/Author-Vigatron-blue.svg)](https://github.com/vigatron)
