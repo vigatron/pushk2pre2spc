@@ -21,10 +21,10 @@
 			// "../examples/trix1.scr",
 			// "6144"
 			// ---
-			"ijnts",
-			"../examples/trix1.scr",
-			"6144", // "128", // 
-			"0", // "32", // "64"
+			// "ijnts",
+			// "../examples/trix1.scr",
+			// "6144", // "128", // 
+			// "0", // "32", // "64"
 		]
 	},
 	"python.testing.unittestEnabled": true,
@@ -33,9 +33,7 @@
 	"python.testing.unittestArgs": [
 		"-v",
 		"-s",
-		"./tests",
-		"-p",
-		"unittest1.py"
+		"./tests"
 	],
 	"python-envs.defaultEnvManager": "ms-python.python:system"
 }

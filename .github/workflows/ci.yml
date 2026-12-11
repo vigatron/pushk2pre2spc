@@ -31,6 +31,4 @@ jobs:
 
       # Step 4: Run unittest
       - name: Run Python tests
-        run: |
-          cd tests
-          python3 -m unittest unittest1.py
+        run: python3 -m unittest discover -s tests
