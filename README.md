@@ -1,7 +1,7 @@
 # PUSHK Archiver: representation-first compression filter `spc` 
 
 [![Language](https://img.shields.io/badge/C%2B%2B-17-blue.svg)](https://isocpp.org/)
-[![Version](https://img.shields.io/badge/version-0.1.1-blue.svg)](README.md)
+[![Version](https://img.shields.io/badge/version-0.2.0-blue.svg)](README.md)
 [![CMake](https://img.shields.io/badge/CMake-3.16+-green.svg)](https://cmake.org/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Author](https://img.shields.io/badge/Author-Vigatron-blue.svg)](https://github.com/vigatron)
@@ -29,7 +29,8 @@ Currently, the tool implements only the **representation analysis stage** (`pre`
 
 ## Features
 
-- Reads any binary file with optional offset and length
+- Reads any binary file (`-srcfile`) with optional `-offset` and `-size`
+- Optionally writes a 1 KB stat file with the per-symbol spectrum (`uint32_t spectrum[256]`, `spectrum[sym]++`)
 - Detects which of the 256 possible byte values are present
 - Outputs a **16×16 visual map**
   - `#` = present
@@ -46,29 +47,38 @@ Currently, the tool implements only the **representation analysis stage** (`pre`
 ## Command Line CLI
 
 ```bash
-pushk2pre2spc <mode> <file> [offset] [length]
+pushk2pre2spc <options> -srcfile <filename> [-offset N] [-size N]
 ```
+
+Parsed with the `vhlibargs` library (see External Dependencies).
 
 ### Parameters
 
 | Parameter | Description | Default | Options / Details |
 | --- | --- | --- | --- |
-| ``mode`` | String defining program mode(s).<br>Each character is optional and can be combined. | required | see Options below |
-| ``file`` | Path to the binary file | required | Full or relative path must be provided |
-| ``offset`` | Starting byte offset | ``0`` | Defines where reading begins;<br> default is start of file |
-| ``length`` | Number of bytes to read (``0`` = until EOF) | ``0`` | If > 0, reads only the specified range; <br>if ``0``, reads until end of file; <br>**max 1 GB** — larger values are rejected with error |
+| ``-v`` / ``--version`` | Show app version (`pushk2pre2spc Version X.Y.Z`) and exit ``0`` | — | Version is taken from ``project()`` in CMakeLists.txt; ``-srcfile`` is not required |
+| ``-h`` / ``--help`` | Show version + CLI parameters usage and exit ``0`` | — | ``-srcfile`` is not required |
+| ``-srcfile <filename>`` | Set source file name (binary file, full or relative path) | required | **Required for every option except ``-v``/``--version`` and ``-h``/``--help``** |
+| ``-statfile <filename_stat>`` | Create stat file with syms spectrum (1 KB binary ``uint32_t spectrum[256]``, ``spectrum[sym]++`` over the loaded block) | — (not created) | Optional |
+| ``-offset <offset>`` | Starting byte offset, ``0..65535`` | ``0`` | Defines where reading begins |
+| ``-size <size>`` | Number of bytes to read | ``0`` | If not specified / ``0`` — reads until EOF; <br>**max 1 GB** — larger values are rejected with error |
 
-### Options
+### Options (show flags, combinable)
 
 | Option | Description |
 | --- | --- |
-| ``i`` | Show input parameters |
-| ``n`` | Binary map |
-| ``t`` | Text map |
-| ``s`` | Size |
-| ``j`` | JSON output |
+| ``-show-in-params`` | Show input parameters |
+| ``-show-bin-map`` | Binary (HEX) map |
+| ``-show-txt-map`` | Text map |
+| ``-show-size`` | Distinct symbol count (size) |
+| ``-show-json-out`` | JSON output |
 
-Combined flags are allowed — e.g. ``"tn"`` → Text map + Binary map.
+If no `-show-*` result option is given, ``-show-size`` is used by default.
+
+```bash
+pushk2pre2spc -show-bin-map -srcfile examples/trix1.scr -offset 6144
+pushk2pre2spc -srcfile examples/trix1.scr -offset 6144 -statfile stat.bin
+```
 
 ---
 

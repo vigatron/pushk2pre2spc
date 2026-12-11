@@ -5,5 +5,6 @@ enum enErr {
   enErr_unk,
   enErr_srcfile_missed,
   enErr_srcfile_bounds,
-  enErr_file_too_big
+  enErr_file_too_big,
+  enErr_statfile_failed
 };

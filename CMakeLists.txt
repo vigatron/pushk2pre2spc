@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(pushk2pre2spc VERSION 0.1.1 LANGUAGES CXX)
+project(pushk2pre2spc VERSION 0.2.0 LANGUAGES CXX)
 
 include_directories(${CMAKE_SOURCE_DIR}/src
                     ${CMAKE_SOURCE_DIR}/src/mods
@@ -22,7 +22,7 @@ file(GLOB_RECURSE source_list
 )
 
 # External submodules from src/extmods must never be compiled as
-# part of this executable (they are header-only INTERFACE libraries)
+# part of this executable (they are separate vhlib_platform / vhlib_args targets)
 list(FILTER source_list EXCLUDE REGEX ".*/extmods/.*")
 
 # External submodule: vhlibplatform (STATIC target vhlib_platform)
@@ -44,6 +44,9 @@ add_subdirectory(src/extmods/vhlibargs)
 # Executable file
 add_executable(${PROJECT_NAME} ${source_list})
 target_link_libraries(${PROJECT_NAME} PRIVATE vhlib_platform vhlib_args)
+
+# App version for -v/--version and -h/--help output (single source: project())
+target_compile_definitions(${PROJECT_NAME} PRIVATE APP_VERSION="${PROJECT_VERSION}")
 
 
 # System-wide installation
